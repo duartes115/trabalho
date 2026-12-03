@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import Item from "./Item";
+import Formulario from "./Formulario";
 import "./App.css";
 
 function App() {
@@ -28,6 +29,13 @@ function App() {
       });
   }, []);
 
+  function adicionarJogo(novoJogo) {
+    setJogos((jogosAtuais) => [
+      ...jogosAtuais,
+      novoJogo
+    ]);
+  }
+
   if (loading) {
     return <p>A carregar jogos...</p>;
   }
@@ -39,6 +47,8 @@ function App() {
   return (
     <div className="app">
       <h1>GameShelf</h1>
+
+      <Formulario onAdicionar={adicionarJogo} />
 
       <div className="lista">
         {jogos.map((jogo) => (

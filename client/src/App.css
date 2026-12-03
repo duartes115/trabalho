@@ -41,3 +41,51 @@ h1 {
   margin-top: 0;
   color: #ff7722;
 }
+
+.formulario {
+  max-width: 450px;
+  margin: 0 auto 40px;
+  padding: 25px;
+  background: #1d1d1d;
+  border: 1px solid #333;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario h2 {
+  margin: 0 0 5px;
+  color: #ff7722;
+}
+
+.formulario input,
+.formulario select {
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #444;
+  background: #101010;
+  color: white;
+  font-size: 15px;
+}
+
+.formulario button {
+  padding: 12px;
+  background: #ff7722;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.formulario button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.erro-form {
+  color: #ff5555;
+  margin: 0;
+}
+
