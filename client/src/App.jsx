@@ -8,7 +8,9 @@ function App() {
   const [jogos, setJogos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
+  const [erroEliminar, setErroEliminar] = useState("");
 
+  // GET - Carregar os jogos
   useEffect(() => {
     fetch("http://localhost:3000/api/jogos")
       .then((res) => {
@@ -29,11 +31,42 @@ function App() {
       });
   }, []);
 
+  // POST - Adicionar um jogo
   function adicionarJogo(novoJogo) {
     setJogos((jogosAtuais) => [
       ...jogosAtuais,
       novoJogo
     ]);
+  }
+
+  // DELETE - Eliminar um jogo
+  async function eliminarJogo(id) {
+    setErroEliminar("");
+
+    try {
+      const resposta = await fetch(
+        `http://localhost:3000/api/jogos/${id}`,
+        {
+          method: "DELETE"
+        }
+      );
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.error);
+      }
+
+      // Atualizar a lista após confirmação do servidor
+      setJogos((jogosAtuais) =>
+        jogosAtuais.filter((jogo) => jogo.id !== id)
+      );
+
+    } catch (error) {
+      setErroEliminar(
+        error.message || "Não foi possível eliminar o jogo."
+      );
+    }
   }
 
   if (loading) {
@@ -50,11 +83,16 @@ function App() {
 
       <Formulario onAdicionar={adicionarJogo} />
 
+      {erroEliminar && (
+        <p className="erro-form">{erroEliminar}</p>
+      )}
+
       <div className="lista">
         {jogos.map((jogo) => (
           <Item
             key={jogo.id}
             jogo={jogo}
+            onEliminar={eliminarJogo}
           />
         ))}
       </div>
