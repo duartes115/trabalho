@@ -33,8 +33,6 @@ app.get("/api/jogos", (req, res) => {
 
 // POST - Adicionar um novo jogo
 app.post("/api/jogos", (req, res) => {
-
-  // Receber os dados enviados pelo React
   const { name, platform, hours } = req.body;
 
   // Validar o nome
@@ -83,9 +81,35 @@ app.post("/api/jogos", (req, res) => {
 
   // Responder com o novo jogo
   res.status(201).json(novoJogo);
-
 });
-    
+
+// DELETE - Eliminar um jogo
+app.delete("/api/jogos/:id", (req, res) => {
+  const id = Number(req.params.id);
+
+  // Procurar a posição do jogo
+  const indice = jogos.findIndex(
+    (jogo) => jogo.id === id
+  );
+
+  // Verificar se o jogo existe
+  if (indice === -1) {
+    return res.status(404).json({
+      error: "Jogo não encontrado."
+    });
+  }
+
+  // Eliminar o jogo
+  jogos.splice(indice, 1);
+
+  // Guardar as alterações
+  save();
+
+  // Responder ao pedido
+  res.json({
+    message: "Jogo eliminado com sucesso."
+  });
+});
 
 // Iniciar servidor
 app.listen(PORT, () => {
